@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centro de Sorteios Pokémon</title>
+    <!-- Google Fonts: Outfit (modern body) and Press Start 2P (retro gaming title) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <!-- FontAwesome for high-quality SVG icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="stars-overlay"></div>
+    <div class="container">
+        <!-- HEADER -->
+        <header class="app-header">
+            <div class="logo-container">
+                <i class="fa-solid fa-circle-dot pokeball-logo-icon"></i>
+                <h1 class="pixel-text">SORTEIO DE APRESENTAÇÃO</h1>
+            </div>
+            <p class="subtitle">Escolha os treinadores, lance a Pokébola e decida quem será o escolhido!</p>
+        </header>
+
+        <!-- MAIN APP GRID -->
+        <main class="app-grid">
+            
+            <!-- COLUMN 1: PARTICIPANTES -->
+            <section class="card col-participants" aria-labelledby="title-participants">
+                <div class="card-header">
+                    <i class="fa-solid fa-users icon-blue"></i>
+                    <h2 id="title-participants">Treinadores Participantes</h2>
+                </div>
+                
+                <div class="card-body">
+                    <div class="input-group">
+                        <label for="names-input">Insira os nomes (um por linha):</label>
+                        <textarea id="names-input" placeholder="Ex:&#10;Ash Ketchum&#10;Misty&#10;Brock&#10;Gary Carvalho" rows="10"></textarea>
+                    </div>
+
+                    <div class="stats-row">
+                        <span class="badge badge-info">
+                            Total: <strong id="total-count">0</strong>
+                        </span>
+                        <span class="badge badge-success">
+                            Disponíveis: <strong id="available-count">0</strong>
+                        </span>
+                    </div>
+
+                    <div class="btn-group-row">
+                        <button id="btn-fill-test" class="btn btn-secondary" title="Preencher com nomes clássicos de Pokémon">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> Nomes de Teste
+                        </button>
+                        <button id="btn-clear-names" class="btn btn-danger-outline" title="Limpar todos os nomes">
+                            <i class="fa-solid fa-trash-can"></i> Limpar
+                        </button>
+                    </div>
+
+                    <div class="participants-list-wrapper">
+                        <h3>Lista de Espera (<span id="waiting-count">0</span>)</h3>
+                        <ul id="participants-list" class="styled-list">
+                            <!-- Nomes dinâmicos aqui -->
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- COLUMN 2: ARENA DE SORTEIO (POKÉBOLA) -->
+            <section class="card col-arena" aria-labelledby="title-arena">
+                <div class="card-header centered-header">
+                    <h2 id="title-arena" class="pixel-text-sm">ARENA DE SORTEIO</h2>
+                </div>
+                
+                <div class="card-body arena-body">
+                    <!-- The Screen Banner for Wild Encounter -->
+                    <div class="encounter-screen" id="encounter-screen">
+                        <div class="screen-content">
+                            <div class="encounter-badge" id="encounter-badge">SORTEADO!</div>
+                            <div class="encounter-message" id="encounter-message">Aguardando lançamento...</div>
+                            <div class="encounter-name" id="encounter-name">---</div>
+                        </div>
+                    </div>
+
+                    <!-- Pokéball CSS Container -->
+                    <div class="pokeball-container">
+                        <div class="pokeball-shadow"></div>
+                        <div class="pokeball" id="main-pokeball">
+                            <div class="pokeball-top"></div>
+                            <div class="pokeball-middle-band">
+                                <div class="pokeball-center-button" id="pokeball-btn">
+                                    <div class="pokeball-button-inner"></div>
+                                </div>
+                            </div>
+                            <div class="pokeball-bottom"></div>
+                        </div>
+                    </div>
+
+                    <!-- Control Button -->
+                    <div class="action-container">
+                        <button id="btn-draw" class="btn btn-primary btn-lg">
+                            <i class="fa-solid fa-gamepad"></i> LANÇAR POKÉBOLA!
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- COLUMN 3: HISTÓRICO DE SORTEADOS -->
+            <section class="card col-history" aria-labelledby="title-history">
+                <div class="card-header">
+                    <i class="fa-solid fa-trophy icon-yellow"></i>
+                    <h2 id="title-history">Histórico de Escolhidos</h2>
+                </div>
+                
+                <div class="card-body flex-column-body">
+                    <div class="stats-row">
+                        <span class="badge badge-warning">
+                            Sorteados: <strong id="drawn-count">0</strong>
+                        </span>
+                    </div>
+
+                    <div class="history-list-wrapper flex-grow">
+                        <ul id="history-list" class="styled-list history-list">
+                            <!-- Sorteados dinâmicos aqui -->
+                        </ul>
+                    </div>
+
+                    <div class="btn-group-column">
+                        <button id="btn-save-json" class="btn btn-success btn-full-width" disabled>
+                            <i class="fa-solid fa-file-arrow-down"></i> Salvar Resultados em JSON
+                        </button>
+                        <button id="btn-load-json" class="btn btn-secondary btn-full-width">
+                            <i class="fa-solid fa-file-arrow-up"></i> Carregar Resultados (.json)
+                        </button>
+                        <input type="file" id="file-input-json" accept=".json" style="display: none;">
+                        <button id="btn-reset" class="btn btn-warning-outline btn-full-width">
+                            <i class="fa-solid fa-rotate-left"></i> Reiniciar Sorteio
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+        
+        <!-- FOOTER -->
+        <footer class="app-footer">
+            <p>© 2026 - Desenvolvido por Caio HM</p>
+        </footer>
+    </div>
+
+    <!-- Background audio visualizer and script -->
+    <script src="app.js"></script>
+</body>
+</html>

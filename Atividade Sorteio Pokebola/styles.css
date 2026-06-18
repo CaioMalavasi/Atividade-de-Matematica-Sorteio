@@ -1,0 +1,1032 @@
+/* ==========================================================================
+   CSS GLOBAL & THEME SETUP
+   ========================================================================== */
+:root {
+    /* Color Palette */
+    --bg-dark: #0a0b10;
+    --bg-primary: #11131e;
+    --bg-card: rgba(20, 24, 38, 0.6);
+    --bg-card-hover: rgba(28, 33, 53, 0.7);
+    --border-color: rgba(255, 255, 255, 0.06);
+    --border-glow: rgba(59, 130, 246, 0.25);
+    
+    /* Pokémon Accents */
+    --poke-red: #ff3f3f;
+    --poke-red-glow: rgba(255, 63, 63, 0.4);
+    --poke-blue: #3b82f6;
+    --poke-blue-glow: rgba(59, 130, 246, 0.4);
+    --poke-yellow: #ffcb05;
+    --poke-yellow-glow: rgba(255, 203, 5, 0.4);
+    --poke-gold: #e2b100;
+    --poke-white: #f3f4f6;
+    
+    /* Text Colors */
+    --text-main: #f9fafb;
+    --text-muted: #9ca3af;
+    --text-dark: #1f2937;
+    
+    /* Fonts */
+    --font-main: 'Outfit', sans-serif;
+    --font-pixel: 'Press Start 2P', monospace;
+    
+    /* Grid & Spacing */
+    --card-radius: 16px;
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: var(--font-main);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Futuristic background elements */
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(circle at 15% 20%, rgba(255, 63, 63, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(59, 130, 246, 0.08) 0%, transparent 40%);
+    z-index: -2;
+    pointer-events: none;
+}
+
+.stars-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 40px),
+        radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 30px);
+    background-size: 550px 550px, 350px 350px;
+    background-position: 0 0, 40px 60px;
+    opacity: 0.15;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* ==========================================================================
+   LAYOUT STRUCTURE
+   ========================================================================== */
+.container {
+    width: 100%;
+    max-width: 1400px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.app-header {
+    text-align: center;
+    margin-bottom: 0.5rem;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+}
+
+.pokeball-logo-icon {
+    font-size: 2.2rem;
+    color: var(--poke-red);
+    text-shadow: 0 0 10px var(--poke-red-glow);
+    animation: pulseGlow 2s infinite ease-in-out;
+}
+
+.pixel-text {
+    font-family: var(--font-pixel);
+    font-size: 1.8rem;
+    background: linear-gradient(135deg, var(--poke-white) 30%, var(--poke-yellow) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0px 4px 0px rgba(0, 0, 0, 0.5);
+    letter-spacing: 2px;
+}
+
+.subtitle {
+    color: var(--text-muted);
+    font-size: 1rem;
+    font-weight: 300;
+}
+
+.app-grid {
+    display: grid;
+    grid-template-columns: 320px 1fr 320px;
+    gap: 1.5rem;
+    flex-grow: 1;
+}
+
+@media (max-width: 1024px) {
+    .app-grid {
+        grid-template-columns: 1fr;
+    }
+    .container {
+        padding: 1rem;
+    }
+}
+
+/* ==========================================================================
+   CARDS & NEON GLOWS (GLASSMORPHISM)
+   ========================================================================== */
+.card {
+    background: var(--bg-card);
+    backdrop-filter: blur(12px) saturate(160%);
+    -webkit-backdrop-filter: blur(12px) saturate(160%);
+    border: 1px solid var(--border-color);
+    border-radius: var(--card-radius);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: var(--transition-smooth);
+}
+
+.card:hover {
+    border-color: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4), 0 0 15px var(--border-glow);
+}
+
+.card-header {
+    padding: 1.25rem;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.card-header h2 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.centered-header {
+    justify-content: center;
+    background: linear-gradient(90deg, rgba(255,63,63,0.1) 0%, rgba(59,130,246,0.1) 100%);
+}
+
+.pixel-text-sm {
+    font-family: var(--font-pixel);
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    color: var(--poke-white);
+}
+
+.card-body {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    height: 100%;
+}
+
+.flex-column-body {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.flex-grow {
+    flex-grow: 1;
+}
+
+/* Accent Icons */
+.icon-blue { color: var(--poke-blue); text-shadow: 0 0 8px var(--poke-blue-glow); }
+.icon-yellow { color: var(--poke-yellow); text-shadow: 0 0 8px var(--poke-yellow-glow); }
+
+/* ==========================================================================
+   INPUTS & TEXTAREAS
+   ========================================================================== */
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.input-group label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+textarea {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 0.75rem;
+    color: var(--text-main);
+    font-family: var(--font-main);
+    font-size: 0.95rem;
+    resize: none;
+    line-height: 1.4;
+    transition: var(--transition-smooth);
+}
+
+textarea:focus {
+    outline: none;
+    border-color: var(--poke-blue);
+    box-shadow: 0 0 8px var(--poke-blue-glow);
+    background: rgba(0, 0, 0, 0.4);
+}
+
+/* ==========================================================================
+   BADGES & COUNTERS
+   ========================================================================== */
+.stats-row {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: space-between;
+}
+
+.badge {
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.badge-info {
+    background: rgba(59, 130, 246, 0.15);
+    color: #93c5fd;
+    border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.badge-success {
+    background: rgba(16, 185, 129, 0.15);
+    color: #a7f3d0;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.badge-warning {
+    background: rgba(245, 158, 11, 0.15);
+    color: #fde68a;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+/* ==========================================================================
+   BUTTONS
+   ========================================================================== */
+.btn-group-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+}
+
+.btn-group-column {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: auto;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1rem;
+    border-radius: 8px;
+    font-family: var(--font-main);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: var(--transition-smooth);
+}
+
+.btn-full-width {
+    width: 100%;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--poke-red) 0%, #d32f2f 100%);
+    color: white;
+    box-shadow: 0 4px 15px var(--poke-red-glow);
+    text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.btn-primary:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 63, 63, 0.6);
+    filter: brightness(1.1);
+}
+
+.btn-primary:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: white;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.btn-success:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(16, 185, 129, 0.5);
+    filter: brightness(1.1);
+}
+
+.btn-danger-outline {
+    background: transparent;
+    color: #ef4444;
+    border: 1px solid rgba(239, 68, 68, 0.4);
+}
+
+.btn-danger-outline:hover:not(:disabled) {
+    background: rgba(239, 68, 68, 0.1);
+    border-color: #ef4444;
+}
+
+.btn-warning-outline {
+    background: transparent;
+    color: var(--poke-yellow);
+    border: 1px solid rgba(255, 203, 5, 0.4);
+}
+
+.btn-warning-outline:hover:not(:disabled) {
+    background: rgba(255, 203, 5, 0.08);
+    border-color: var(--poke-yellow);
+}
+
+.btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+.btn-lg {
+    padding: 0.9rem 1.8rem;
+    font-size: 1.05rem;
+    border-radius: 12px;
+}
+
+/* ==========================================================================
+   LISTS & WRAPPERS
+   ========================================================================== */
+.participants-list-wrapper, .history-list-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    overflow: hidden;
+}
+
+.participants-list-wrapper h3 {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.styled-list {
+    list-style: none;
+    overflow-y: auto;
+    max-height: 200px;
+    padding-right: 0.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.history-list {
+    max-height: 360px;
+}
+
+/* Custom Scrollbars */
+.styled-list::-webkit-scrollbar, textarea::-webkit-scrollbar {
+    width: 6px;
+}
+
+.styled-list::-webkit-scrollbar-track, textarea::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 4px;
+}
+
+.styled-list::-webkit-scrollbar-thumb, textarea::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+}
+
+.styled-list::-webkit-scrollbar-thumb:hover, textarea::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.styled-list li {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-color);
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    animation: slideIn 0.3s ease;
+}
+
+.styled-list li:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+.participant-item {
+    transition: var(--transition-smooth);
+}
+
+.participant-drawn {
+    background: rgba(16, 185, 129, 0.06) !important;
+    border-color: rgba(16, 185, 129, 0.25) !important;
+    opacity: 0.75;
+}
+
+.participant-drawn .name-text {
+    text-decoration: line-through;
+    color: var(--text-muted);
+}
+
+.participant-name-container {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    cursor: pointer;
+    user-select: none;
+    flex-grow: 1;
+}
+
+.participant-name-container:hover .name-text {
+    color: var(--text-main);
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.15);
+}
+
+.participant-name-container:hover .icon-user-waiting {
+    color: var(--poke-yellow);
+    transform: scale(1.12);
+}
+
+.participant-name-container:hover .icon-check-drawn {
+    color: #ef4444; /* turns red on hover to show removal */
+    transform: scale(1.12);
+}
+
+.icon-check-drawn {
+    color: #10b981;
+    text-shadow: 0 0 5px rgba(16, 185, 129, 0.4);
+    font-size: 0.95rem;
+}
+
+.icon-user-waiting {
+    color: var(--poke-blue);
+    opacity: 0.7;
+    font-size: 0.85rem;
+}
+
+.history-list li {
+    background: rgba(245, 158, 11, 0.04);
+    border-color: rgba(245, 158, 11, 0.1);
+    animation: winnerSlideIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.history-list li .badge-idx {
+    font-family: var(--font-pixel);
+    font-size: 0.6rem;
+    background: var(--poke-yellow);
+    color: var(--text-dark);
+    padding: 0.2rem 0.4rem;
+    border-radius: 4px;
+    margin-right: 0.5rem;
+}
+
+.list-action-btn {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 0.2rem;
+    border-radius: 4px;
+    transition: var(--transition-smooth);
+}
+
+.list-action-btn:hover {
+    color: #ef4444;
+    background: rgba(239, 68, 68, 0.15);
+}
+
+.list-action-btn-restore {
+    background: none;
+    border: none;
+    color: var(--poke-blue);
+    cursor: pointer;
+    padding: 0.2rem;
+    border-radius: 4px;
+    transition: var(--transition-smooth);
+}
+
+.list-action-btn-restore:hover {
+    color: #60a5fa;
+    background: rgba(59, 130, 246, 0.15);
+}
+
+/* Empty State */
+.empty-list-placeholder {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    text-align: center;
+    padding: 1.5rem;
+    border: 1px dashed var(--border-color);
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.1);
+}
+
+/* ==========================================================================
+   ARENA DE SORTEIO: POKÉBOLA E TELA
+   ========================================================================== */
+.arena-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+    min-height: 480px;
+    gap: 1.5rem;
+}
+
+/* Encounters screen (Retro game screen look) */
+.encounter-screen {
+    width: 100%;
+    background: radial-gradient(circle at center, #1b2838 0%, #0d121c 100%);
+    border: 3px solid #4a5d7c;
+    border-radius: 12px;
+    padding: 1.25rem;
+    text-align: center;
+    position: relative;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.8), 0 0 15px rgba(59, 130, 246, 0.15);
+    overflow: hidden;
+}
+
+/* Scanline effect on screen */
+.encounter-screen::after {
+    content: " ";
+    display: block;
+    position: absolute;
+    top: 0; left: 0; bottom: 0; right: 0;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    background-size: 100% 4px, 6px 100%;
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* Flickering background light */
+.encounter-screen::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(59, 130, 246, 0.03);
+    pointer-events: none;
+    z-index: 1;
+    animation: screenFlicker 0.15s infinite;
+}
+
+.screen-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 110px;
+}
+
+.encounter-badge {
+    font-family: var(--font-pixel);
+    font-size: 0.65rem;
+    background-color: var(--poke-red);
+    color: white;
+    padding: 0.25rem 0.6rem;
+    border-radius: 4px;
+    letter-spacing: 1px;
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow: 0 0 5px var(--poke-red-glow);
+    display: none;
+}
+
+.encounter-badge.visible {
+    display: block;
+    animation: pulse 1s infinite alternate;
+}
+
+.encounter-message {
+    font-family: var(--font-pixel);
+    font-size: 0.7rem;
+    color: var(--poke-blue);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    line-height: 1.6;
+}
+
+.encounter-name {
+    font-family: var(--font-main);
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--poke-yellow);
+    text-shadow: 0 0 10px rgba(255, 203, 5, 0.5), 0 3px 0px rgba(0, 0, 0, 0.8);
+    letter-spacing: 0.5px;
+    margin-top: 0.25rem;
+    transform: scale(0.9);
+    opacity: 0.7;
+    transition: var(--transition-smooth);
+}
+
+.encounter-name.winner-active {
+    font-size: 2.4rem;
+    color: #fff;
+    text-shadow: 0 0 10px #ffea79, 0 0 20px #e2b100, 0 3px 0 rgba(0,0,0,0.9);
+    animation: winnerAppear 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+/* Pokéball Container with height allocation */
+.pokeball-container {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    margin: 2.5rem 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Pokéball shadow on the ground */
+.pokeball-shadow {
+    position: absolute;
+    bottom: -15px;
+    width: 160px;
+    height: 15px;
+    background: rgba(0, 0, 0, 0.65);
+    border-radius: 50%;
+    filter: blur(5px);
+    transition: var(--transition-smooth);
+}
+
+/* ==========================================================================
+   THE CSS POKÉBALL
+   ========================================================================== */
+.pokeball {
+    position: relative;
+    width: 180px;
+    height: 180px;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    z-index: 10;
+    filter: drop-shadow(0 8px 16px rgba(0,0,0,0.45));
+}
+
+.pokeball-top {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 90px;
+    background: linear-gradient(135deg, var(--poke-red) 50%, #b91c1c 100%);
+    border: 8px solid #000;
+    border-radius: 90px 90px 0 0;
+    box-shadow: inset -10px -10px 0 rgba(0,0,0,0.1);
+    box-sizing: border-box;
+    transition: var(--transition-smooth);
+    transform-origin: bottom center;
+}
+
+.pokeball-bottom {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 90px;
+    background: linear-gradient(135deg, #ffffff 50%, #d1d5db 100%);
+    border: 8px solid #000;
+    border-radius: 0 0 90px 90px;
+    box-shadow: inset -10px -10px 0 rgba(0,0,0,0.05);
+    box-sizing: border-box;
+    transition: var(--transition-smooth);
+    transform-origin: top center;
+}
+
+.pokeball-middle-band {
+    position: absolute;
+    top: 82px;
+    width: 100%;
+    height: 16px;
+    background: #000;
+    transition: var(--transition-smooth);
+    z-index: 11;
+}
+
+.pokeball-center-button {
+    position: absolute;
+    top: -17px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 50px;
+    background: #000;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    transition: var(--transition-smooth);
+    z-index: 12;
+}
+
+.pokeball-button-inner {
+    width: 28px;
+    height: 28px;
+    background: #fff;
+    border-radius: 50%;
+    border: 3px solid #000;
+    box-shadow: inset 0 2px 2px rgba(0,0,0,0.1);
+    transition: var(--transition-smooth);
+}
+
+/* Pokéball Hover State */
+.pokeball:hover {
+    transform: scale(1.04);
+}
+
+.pokeball:hover .pokeball-center-button {
+    background: #111;
+}
+
+.pokeball:hover .pokeball-button-inner {
+    border-color: #111;
+    box-shadow: 0 0 10px var(--poke-red-glow);
+}
+
+/* ==========================================================================
+   ANIMATIONS STATE CLASSES
+   ========================================================================== */
+
+/* 1. Waiting State: Slow idle bobbing */
+.pokeball-container.idle {
+    animation: idleFloat 3s ease-in-out infinite;
+}
+
+.pokeball-container.idle .pokeball-shadow {
+    animation: shadowPulse 3s ease-in-out infinite;
+}
+
+/* 2. Wobbling/Shaking State (Catching feel) */
+.pokeball.shake {
+    animation: shakePokeball 0.6s cubic-bezier(.36,.07,.19,.97) infinite;
+}
+
+.pokeball.shake .pokeball-button-inner {
+    animation: redPulse 0.4s infinite alternate;
+}
+
+/* 3. Spinning State (Charging) */
+.pokeball.spin {
+    animation: spinPokeball 0.8s linear infinite;
+}
+
+.pokeball.spin .pokeball-button-inner {
+    animation: spinButtonPulse 0.3s infinite alternate;
+}
+
+/* 4. Open State */
+.pokeball.open {
+    /* No border or background style needed on parent container */
+}
+
+.pokeball.open .pokeball-top {
+    transform: translateY(-40px);
+    box-shadow: inset -10px -10px 0 rgba(0,0,0,0.1), 0 -5px 15px rgba(255, 63, 63, 0.25);
+}
+
+.pokeball.open .pokeball-bottom {
+    transform: translateY(40px);
+    box-shadow: inset -10px -10px 0 rgba(0,0,0,0.05), 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.pokeball.open .pokeball-middle-band {
+    opacity: 1;
+    transform: scaleY(1);
+    pointer-events: auto;
+}
+
+.pokeball.open .pokeball-center-button {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.pokeball.open .pokeball-button-inner {
+    box-shadow: 0 0 15px rgba(59, 130, 246, 0.85), 0 0 5px rgba(255, 255, 255, 0.95);
+    background: #fff;
+    border-color: #000;
+}
+
+/* Glowing Burst underneath opening Pokéball */
+.pokeball-container::before {
+    content: '';
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(59,130,246,0.8) 50%, rgba(59,130,246,0) 100%);
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 5;
+    pointer-events: none;
+}
+
+.pokeball-container.open-active::before {
+    opacity: 1;
+    width: 220px;
+    height: 220px;
+    transform: scale(1);
+    animation: lightBurstPulse 2s infinite ease-in-out;
+}
+
+.action-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+/* Dynamic Particle spark elements */
+.sparkle-particle {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background-color: var(--poke-yellow);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 99;
+    animation: particleFly 0.8s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+}
+
+/* ==========================================================================
+   ANIMATIONS DEFINITIONS
+   ========================================================================== */
+
+/* 1. Idle Float bobbing */
+@keyframes idleFloat {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+@keyframes shadowPulse {
+    0% { transform: scale(1); opacity: 0.65; }
+    50% { transform: scale(0.85); opacity: 0.45; filter: blur(7px); }
+    100% { transform: scale(1); opacity: 0.65; }
+}
+
+/* 2. Catching Wobble Animation */
+@keyframes shakePokeball {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    15% { transform: translate(-8px, 0) rotate(-15deg); }
+    30% { transform: translate(6px, 0) rotate(12deg); }
+    45% { transform: translate(-6px, 0) rotate(-10deg); }
+    60% { transform: translate(4px, 0) rotate(8deg); }
+    75% { transform: translate(-2px, 0) rotate(-4deg); }
+    90% { transform: translate(1px, 0) rotate(2deg); }
+    100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+/* 3. Spin/Charge Animation */
+@keyframes spinPokeball {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Red button pulse (shaking) */
+@keyframes redPulse {
+    0% { background-color: #fff; box-shadow: 0 0 2px rgba(0,0,0,0.5); }
+    100% { background-color: var(--poke-red); box-shadow: 0 0 12px var(--poke-red-glow); }
+}
+
+/* Yellow flashing button pulse (spinning) */
+@keyframes spinButtonPulse {
+    0% { background-color: var(--poke-yellow); box-shadow: 0 0 5px var(--poke-yellow-glow); }
+    100% { background-color: var(--poke-white); box-shadow: 0 0 15px rgba(255, 255, 255, 0.8); }
+}
+
+/* Radial light burst pulse */
+@keyframes lightBurstPulse {
+    0% { opacity: 0.8; transform: scale(0.95); }
+    50% { opacity: 1; transform: scale(1.05); filter: brightness(1.2); }
+    100% { opacity: 0.8; transform: scale(0.95); }
+}
+
+/* Pulse Glow (Logo) */
+@keyframes pulseGlow {
+    0% { text-shadow: 0 0 5px var(--poke-red-glow); transform: scale(1); }
+    50% { text-shadow: 0 0 20px var(--poke-red), 0 0 30px var(--poke-red-glow); transform: scale(1.05); }
+    100% { text-shadow: 0 0 5px var(--poke-red-glow); transform: scale(1); }
+}
+
+@keyframes screenFlicker {
+    0% { opacity: 0.97; }
+    50% { opacity: 1; }
+    100% { opacity: 0.98; }
+}
+
+@keyframes pulse {
+    from { opacity: 0.6; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1.05); }
+}
+
+/* Winner text entry animation */
+@keyframes winnerAppear {
+    0% {
+        transform: scale(0.3) translateY(50px);
+        opacity: 0;
+        filter: blur(10px);
+    }
+    50% {
+        transform: scale(1.1) translateY(-10px);
+        opacity: 0.8;
+    }
+    100% {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+        filter: blur(0);
+    }
+}
+
+/* Sparkle flight path */
+@keyframes particleFly {
+    0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--x), var(--y)) scale(0);
+        opacity: 0;
+    }
+}
+
+/* List Item Slide-ins */
+@keyframes slideIn {
+    0% { transform: translateX(-20px); opacity: 0; }
+    100% { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes winnerSlideIn {
+    0% { transform: translateX(30px); opacity: 0; background-color: var(--poke-yellow); }
+    100% { transform: translateX(0); opacity: 1; }
+}
+
+/* ==========================================================================
+   APP FOOTER
+   ========================================================================== */
+.app-footer {
+    text-align: center;
+    padding: 1rem 0;
+    border-top: 1px solid var(--border-color);
+    margin-top: 1rem;
+}
+
+.app-footer p {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    font-weight: 300;
+}
